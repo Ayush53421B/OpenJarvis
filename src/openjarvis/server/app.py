@@ -552,6 +552,10 @@ def create_app(
                 name="static-assets",
             )
 
+                @app.get("/health")
+        async def health_check():
+            return {"status": "ok"}
+            
         @app.get("/{full_path:path}")
         async def spa_catch_all(full_path: str):
             """Serve static files directly, fall back to index.html for SPA routes."""
