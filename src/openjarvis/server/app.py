@@ -541,7 +541,7 @@ def create_app(
         except Exception as exc:
             logger.debug("Webhook routes init skipped: %s", exc)
 
-    # Serve static frontend assets if the static/ directory exists
+     # Serve static frontend assets if the static/ directory exists
     static_dir = pathlib.Path(__file__).parent / "static"
     if static_dir.is_dir():
         assets_dir = static_dir / "assets"
@@ -552,10 +552,10 @@ def create_app(
                 name="static-assets",
             )
 
-                @app.get("/health")
+        @app.get("/health")
         async def health_check():
             return {"status": "ok"}
-            
+
         @app.get("/{full_path:path}")
         async def spa_catch_all(full_path: str):
             """Serve static files directly, fall back to index.html for SPA routes."""
